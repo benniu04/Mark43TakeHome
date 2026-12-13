@@ -1,0 +1,25 @@
+[project]
+name = "hn-digest"
+version = "0.1.0"
+description = "Daily Hacker News digest with LLM blurbs and themes, posted to Slack"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.70",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+hn-digest = "hn_digest.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hn_digest"]
