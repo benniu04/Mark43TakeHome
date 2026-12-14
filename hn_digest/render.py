@@ -69,7 +69,14 @@ def to_slack(d: Digest) -> dict:
                        "elements": [{"type": "mrkdwn", "text": "_…truncated to fit Slack's limits_"}]})
 
     # `text` is what shows in push notifications and in clients that can't render blocks.
-    return {"text": f"Hacker News Daily — {d.date_label}: top {n} stories", "blocks": blocks}
+    return {
+        "text": f"Hacker News Daily — {d.date_label}: top {n} stories",
+        "blocks": blocks,
+        # Without these Slack appends link-preview cards for some of the 40 links, which
+        # land under the last section and swamp the digest.
+        "unfurl_links": False,
+        "unfurl_media": False,
+    }
 
 
 # ---------- Markdown ----------

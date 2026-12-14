@@ -87,6 +87,7 @@ def make_digest(n=20):
 def test_slack_payload_shape_and_limits():
     p = to_slack(make_digest())
     assert p["text"] and len(p["blocks"]) <= MAX_BLOCKS
+    assert p["unfurl_links"] is False and p["unfurl_media"] is False
     assert p["blocks"][0]["type"] == "header"
     story_texts = [b["text"]["text"] for b in p["blocks"]
                    if b["type"] == "section" and "discuss" in b["text"]["text"]]
